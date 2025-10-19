@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    username: modulith
+    password: modulith
+    url: jdbc:postgresql://localhost:5432/spring_modulith
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: never
+
+  modulith:
+    republish-outstanding-events-on-restart: false
+
+delete:
+  event:
+    duration: 5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+server:
+  port: 8081
